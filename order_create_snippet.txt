@@ -1,0 +1,40 @@
+            $invoice = Invoice::create([
+                'invoice_number' => NumberingService::generate(NumberDocumentType::Invoice),
+                'client_id' => $order->client_id,
+                'order_id' => $order->id,
+                'created_by' => Auth::id(),
+                'status' => InvoiceStatus::Issued,
+                'issue_date' => now()->toDateString(),
+                'due_date' => $request->due_date ?? now()->addDays(14)->toDateString(),
+                'subtotal' => $order->subtotal,
+                'discount_type' => $order->discount_type,
+                'discount_value' => $order->discount_value ?? 0,
+                'discount_amount' => $order->discount_amount ?? 0,
+                'tax_enabled' => ($order->tax_rate ?? 0) > 0,
+                'tax_rate' => $order->tax_rate ?? 0,
+                'tax_amount' => $order->tax_amount ?? 0,
+                'total' => $order->total,
+                'currency' => 'IDR',
+                'notes' => $request->notes,
+                'terms' => $request->terms,
+                'issued_at' => now(),
+            ]);
+
+            foreach ($order->items as $item) {
+                $invoice->items()->create([
+                    'order_item_id' => $item->id,
+                    'item_name_snapshot' => $item->name,
+                    'description_snapshot' => $item->description,
+                    'quantity' => $item->quantity,
+                    'unit' => $item->unit ?? 'unit',
+                    'unit_price' => $item->unit_price,
+                    'discount_type' => $item->discount_type,
+                    'discount_value' => $item->discount_value ?? 0,
+                    'discount_amount' => $item->discount_amount ?? 0,
+                    'tax_rate' => 0,
+                    'tax_amount' => 0,
+                    'line_subtotal' => $item->subtotal,
+                    'line_total' => $item->subtotal,
+                    'sort_order' => $item->sort_order ?? 0,
+                ]);
+            }
