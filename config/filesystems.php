@@ -15,6 +15,9 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    'aster_cloud' => env('ASTER_MEDIA_CLOUD', false),
+    'aster_https' => env('ASTER_FORCE_HTTPS', false),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
@@ -33,7 +36,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => !env('ASTER_MEDIA_CLOUD', false),
             'throw' => false,
             'report' => false,
         ],
@@ -52,10 +55,10 @@ return [
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
             'region' => env('AWS_DEFAULT_REGION'),
-            'bucket' => env('AWS_BUCKET'),
+            'bucket' => env('AWS_BUCKET', env('AWS_S3_BUCKET_NAME')),
             'url' => env('AWS_URL'),
-            'endpoint' => env('AWS_ENDPOINT'),
-            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'endpoint' => env('AWS_ENDPOINT', env('AWS_ENDPOINT_URL')),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', str_contains(strtolower((string) env('AWS_S3_URL_STYLE', '')), 'path')),
             'throw' => false,
             'report' => false,
         ],
@@ -73,7 +76,7 @@ return [
     |
     */
 
-    'links' => [
+    'links' => env('ASTER_MEDIA_CLOUD', false) ? [] : [
         public_path('storage') => storage_path('app/public'),
     ],
 

@@ -107,7 +107,7 @@ class SettingController extends Controller
 
         if ($request->hasFile('logo_light_file')) {
             $file = $request->file('logo_light_file');
-            $path = $file->storeAs('branding', 'logo-' . Str::random(6) . '.' . $file->getClientOriginalExtension(), 'public');
+            $path = \App\Support\AsterMedia::save($file, 'branding', 'logo-' . Str::random(6) . '.' . $file->getClientOriginalExtension());
             SiteSetting::updateOrCreate(
                 ['key' => 'logo_light'],
                 ['value' => $path, 'type' => SiteSettingType::Image, 'group' => 'branding', 'is_public' => true]
@@ -116,7 +116,7 @@ class SettingController extends Controller
 
         if ($request->hasFile('favicon_file')) {
             $file = $request->file('favicon_file');
-            $path = $file->storeAs('branding', 'favicon-' . Str::random(6) . '.' . $file->getClientOriginalExtension(), 'public');
+            $path = \App\Support\AsterMedia::save($file, 'branding', 'favicon-' . Str::random(6) . '.' . $file->getClientOriginalExtension());
             SiteSetting::updateOrCreate(
                 ['key' => 'favicon'],
                 ['value' => $path, 'type' => SiteSettingType::Image, 'group' => 'branding', 'is_public' => true]

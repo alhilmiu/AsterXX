@@ -66,7 +66,7 @@ class Media extends Model
     {
         $ext = strtolower($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'bin');
         $fileName = Str::uuid()->toString() . '.' . $ext;
-        $storedPath = $file->storeAs($directory, $fileName, 'public');
+        $storedPath = \App\Support\AsterMedia::save($file, $directory, $fileName);
 
         return self::create([
             'disk' => 'public',

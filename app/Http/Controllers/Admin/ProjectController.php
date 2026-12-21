@@ -263,7 +263,7 @@ class ProjectController extends Controller
 
         $file = $request->file('document_file');
         $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
-        $storedPath = $file->storeAs('documents/projects', Str::uuid()->toString() . '.' . $ext, 'public');
+        $storedPath = \App\Support\AsterMedia::save($file, 'documents/projects', Str::uuid()->toString() . '.' . $ext);
 
         $doc = Document::create([
             'attachable_type' => 'project',

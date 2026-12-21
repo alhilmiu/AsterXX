@@ -26,6 +26,11 @@ use App\Http\Controllers\Admin\SettingController;
 | Public Routes
 |--------------------------------------------------------------------------
 */
+if (config('filesystems.aster_cloud')) {
+    Route::get('/storage/{path}', \App\Http\Controllers\AsterMediaController::class)
+        ->where('path', '.*')->name('aster.media');
+}
+
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/layanan', [PageController::class, 'services'])->name('services.index');
 Route::get('/layanan/{slug}', [PageController::class, 'serviceDetail'])->name('services.show');

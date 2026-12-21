@@ -21,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (config('filesystems.aster_https')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         // Super Admin bypasses all permission checks per PRD section 4
         Gate::before(function ($user, $ability) {
             return $user->hasRole('Super Admin') ? true : null;
