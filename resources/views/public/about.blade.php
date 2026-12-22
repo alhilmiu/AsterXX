@@ -1,149 +1,95 @@
 @extends('layouts.public')
-
 @section('title', 'Tentang Kami — AsterX Solution')
-@section('meta_description', 'Mengenal AsterX Solution, digital agency dan software house yang berfokus pada rekayasa web modern, keamanan, dan skalabilitas bisnis.')
+@section('meta_description', 'Kenali AsterX Solution, cara kami merancang website dan sistem bisnis, serta dukungan yang kami berikan setelah peluncuran.')
+
+@push('head')
+<style>
+.ax-about {background:white;color:#102241;overflow-wrap:anywhere;--pad:clamp(42px,5vw,72px)}
+.ax-about .aw {width:86%;max-width:1180px;margin:auto}
+.ax-about .opening {background:linear-gradient(white,#eaf3ff);padding:calc(clamp(66px,10.5vh,88px) + 30px) 0 38px}
+.ax-about .pair {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6%}
+.ax-about h1,.ax-about h2,.ax-about h3 {font-family:Manrope,sans-serif;line-height:1.13;letter-spacing:-.045em;text-wrap:balance}
+.ax-about h1 {font-size:clamp(42px,4.45vw,66px);margin:16px 0 20px}
+.ax-about h2 {font-size:clamp(30px,3.1vw,46px);margin:12px 0 20px}
+.ax-about h3 {font-size:23px;margin-bottom:10px}
+.ax-about p {font-size:16px;line-height:1.65;color:#495c72}
+.ax-about .opening p {font-size:clamp(17px,1.35vw,20px);max-width:560px}
+.ax-about .label,.ax-about .case-link {color:#214dc4;font-size:15px;font-weight:700}
+.ax-about .case-link {display:inline-flex;align-items:center;gap:12px;margin-top:22px}
+.ax-about a:hover {text-decoration:underline;text-underline-offset:4px}
+.ax-about .emblem {display:grid;place-items:center;isolation:isolate;position:relative;height:clamp(300px,26vw,398px)}
+.ax-about .emblem img,.ax-about .emblem:before,.ax-about .emblem:after {position:absolute;height:72%;width:auto;aspect-ratio:1;object-fit:contain;transform:rotate(-9deg) skewY(0deg)}
+.ax-about .emblem img {filter:drop-shadow(12px 20px 17px #183ec545);translate:-9% -5%}
+.ax-about .emblem:before,.ax-about .emblem:after {content:'';mask:url("{{ asset('soft09/favicon.png') }}") center/contain no-repeat;background:linear-gradient(125deg,#67e3ff,#6a65ef);opacity:.36;z-index:-1;translate:5% 1%}
+.ax-about .emblem:after {translate:19% 7%;opacity:.16}
+.ax-about .story {padding-block:var(--pad);display:grid;grid-template-columns:40% 1fr;gap:7%}
+.ax-about .story p+p {margin-top:14px}
+.ax-about .values {display:grid;grid-template-columns:1fr 1fr;gap:0 6%;padding-bottom:var(--pad)}
+.ax-about .values article {display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border-top:1px solid #d5e1f2;padding:26px 0}
+.ax-about .tools {padding:36px 7%;background:#102241;color:white;text-align:center}
+.ax-about .tools h2 {font:400 15px DM,sans-serif;letter-spacing:0;margin:0 0 20px;color:#b6cce7}
+.ax-about .tools ul {display:flex;flex-wrap:wrap;gap:18px 4vw;justify-content:center;list-style:none;font:700 clamp(18px,1.5vw,23px) Manrope,sans-serif;letter-spacing:-.03em}
+.ax-about .finish {text-align:center;padding:var(--pad) 6%;background:linear-gradient(white,#deebff)}
+.ax-about .finish p {max-width:620px;margin:auto}
+.ax-about .finish a {display:inline-flex;align-items:center;gap:14px;border-radius:40px;background:#214dc4;color:white;padding:14px 23px;font-weight:700;margin-top:24px}
+.ax-about .finish a:hover {background:#102241;text-decoration:none}
+@media(max-width:1023px){.ax-about .opening{padding-top:103px}}
+@media(max-width:800px){
+.ax-about .pair,.ax-about .story,.ax-about .values {display:block}
+.ax-about .opening {text-align:center;padding-bottom:6px}
+.ax-about .opening p {margin:auto}
+.ax-about h1 {font-size:clamp(34px,8.9vw,46px)}
+.ax-about .emblem {height:clamp(196px,54vw,260px)}
+.ax-about .values article {padding:20px 0;grid-template-columns:23px minmax(0,1fr)}
+.ax-about h3 {font-size:21px}
+.ax-about .tools ul {display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;font-size:16px}
+}
+</style>
+@endpush
 
 @section('content')
-<div class="space-y-24 py-12 md:py-20">
-    <!-- Header Hero -->
-    <section class="relative pt-16 pb-8 overflow-hidden text-center">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-navy-950 to-navy-950 -z-10"></div>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                About AsterX Solution
+<div class="ax-about">
+    <div class="opening">
+        <div class="aw pair">
+            <div>
+                <span class="label">Tentang AsterX Solution</span>
+                <h1>Berawal dari cara Anda bekerja.</h1>
+                <p>Kami merancang website dan sistem digital yang membantu pelanggan menemukan layanan Anda dan memudahkan tim mengelola pekerjaan sehari-hari.</p>
+                <a class="case-link" href="{{ route('portfolio.index') }}">Lihat karya kami
+                    <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M3 3h14v14"/></svg>
+                </a>
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Membangun Masa Depan Digital Bisnis Anda, <span class="bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">Truly Made for You.</span>
-            </h1>
-            <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                Kami adalah studio rekayasa perangkat lunak dan agency digital yang mendedikasikan keahlian kami untuk menghadirkan sistem web berstandar enterprise tanpa kompromi.
-            </p>
+            <div class="emblem" aria-hidden="true"><img src="{{ asset('soft09/favicon.png') }}" width="740" height="739" alt=""></div>
         </div>
+    </div>
+    <div class="aw">
+        <section class="story">
+            <div>
+                <span class="label">Truly Made for You.</span>
+                <h2>Satu pertanyaan sebelum kami mulai.</h2>
+            </div>
+            <div>
+                <h3>Pekerjaan apa yang paling menyita waktu Anda?</h3>
+                <p>Mungkin tim Anda sering menjawab pertanyaan yang sama tentang status pesanan. Atau pelanggan harus bertukar banyak pesan hanya untuk mencari tanggal yang tersedia.</p>
+                <p>Dari situ, kita bisa menentukan apakah Anda perlu halaman pelacakan, kalender reservasi, atau cukup informasi yang lebih mudah ditemukan di website.</p>
+            </div>
+        </section>
+        <section class="values" aria-label="Prinsip kerja AsterX">
+            <article><span class="label">01</span><div><h3>Mudah dikembangkan</h3><p>Kami menyusun kode dalam modul dan mendokumentasikannya agar tim Anda bisa melanjutkan pengembangan.</p></div></article>
+            <article><span class="label">02</span><div><h3>Akses sesuai peran</h3><p>Kami memetakan siapa yang boleh melihat, mengubah, dan mengelola data di dalam sistem.</p></div></article>
+            <article><span class="label">03</span><div><h3>Ringan saat diakses</h3><p>Kami mengoptimalkan gambar dan cara sistem mengambil data agar halaman cepat dibuka, termasuk dari ponsel.</p></div></article>
+            <article><span class="label">04</span><div><h3>Progres yang jelas</h3><p>Kita menyepakati ruang lingkup, biaya, dan jadwal sejak awal. Jika kebutuhan berubah, kami jelaskan dampaknya sebelum pekerjaan dilanjutkan.</p></div></article>
+        </section>
+    </div>
+    <section class="tools">
+        <h2>Teknologi yang kami gunakan</h2>
+        <ul><li>Laravel</li><li>Node.js</li><li>Tailwind CSS</li><li>MySQL / PostgreSQL</li><li>Alpine.js</li><li>Redis</li></ul>
     </section>
-
-    <!-- Company Story & Philosophy -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-6 space-y-6">
-                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Filosofi Kami</span>
-                <h2 class="text-3xl font-extrabold text-white leading-snug">
-                    Bukan Sekadar Menulis Kode, Kami Merancang Solusi Bisnis Berkelanjutan.
-                </h2>
-                <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
-                    <p>
-                        AsterX Solution didirikan dengan keyakinan bahwa setiap bisnis berhak memiliki infrastruktur digital yang kokoh, cepat, dan aman. Kami menolak praktik pembuatan aplikasi serampangan yang rapuh dan sulit dikembangkan di kemudian hari.
-                    </p>
-                    <p>
-                        Dengan memadukan arsitektur framework Laravel modern, metodologi UI/UX berbasis riset konversi, dan manajemen proyek yang transparan, kami memastikan setiap rupiah investasi teknologi Anda memberikan imbal hasil nyata.
-                    </p>
-                </div>
-
-                <div class="pt-4 grid grid-cols-2 gap-6 border-t border-slate-800">
-                    <div>
-                        <div class="text-3xl font-extrabold text-blue-400 font-mono">100%</div>
-                        <div class="text-xs text-slate-400 mt-1 font-medium">Kepemilikan Source Code Penuh</div>
-                    </div>
-                    <div>
-                        <div class="text-3xl font-extrabold text-blue-400 font-mono">SLA</div>
-                        <div class="text-xs text-slate-400 mt-1 font-medium">Garansi Dukungan Pasca Handover</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-8">
-                <h3 class="text-xl font-bold text-white">4 Pilar Nilai Inti AsterX</h3>
-                
-                <div class="space-y-6">
-                    <div class="flex items-start gap-4">
-                        <div class="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 shrink-0 mt-1">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">Clean & Maintainable Architecture</h4>
-                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Kode bersih, modular, dan didokumentasikan rapi agar mudah dipelihara oleh tim internal Anda kapan saja.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 shrink-0 mt-1">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">Enterprise Grade Security</h4>
-                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Proteksi menyeluruh terhadap kerentanan data, enkripsi password modern, dan validasi request ketat.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0 mt-1">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">Performa & Kecepatan Akses</h4>
-                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Optimasi query database, caching cerdas, dan aset modern yang memuat halaman dalam hitungan milidetik.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0 mt-1">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">Komunikasi Jujur & Terbuka</h4>
-                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Pelaporan timeline transparan melalui ERP internal kami, tanpa janji kosong atau kejutan biaya di akhir.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technology Stack Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
-            <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Tech Ecosystem</span>
-            <h2 class="text-3xl font-extrabold text-white">Teknologi Modern yang Kami Kuasai</h2>
-            <p class="text-slate-400 text-sm">Standar teknologi teruji industri yang menjamin kehandalan sistem operasional Anda.</p>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-                <span class="text-xl font-bold text-white block">Laravel</span>
-                <span class="text-[11px] text-slate-400 font-mono">Backend Engine</span>
-            </div>
-                        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-                <span class="text-xl font-bold text-white block">Node.Js</span>
-                <span class="text-[11px] text-slate-400 font-mono">Backend Engine</span>
-            </div>
-            <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-                <span class="text-xl font-bold text-white block">Tailwind CSS</span>
-                <span class="text-[11px] text-slate-400 font-mono">Modern UI System</span>
-            </div>
-            <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-                <span class="text-xl font-bold text-white block">MySQL / PgSQL</span>
-                <span class="text-[11px] text-slate-400 font-mono">Relational Data</span>
-            </div>
-            <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-                <span class="text-xl font-bold text-white block">Alpine.js</span>
-                <span class="text-[11px] text-slate-400 font-mono">Reactive Frontend</span>
-            </div>
-            <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-                <span class="text-xl font-bold text-white block">Redis</span>
-                <span class="text-[11px] text-slate-400 font-mono">Cache & Queues</span>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Consultation CTA -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-        <h3 class="text-3xl font-extrabold text-white">Mari Memulai Kolaborasi</h3>
-        <p class="text-slate-400 text-sm max-w-lg mx-auto">
-            Tim kami siap mendengar tantangan bisnis Anda dan merumuskan roadmap teknologi terbaik.
-        </p>
-        <a href="{{ route('contact') }}" class="btn-primary py-3.5 px-8 text-sm">
-            Hubungi Tim AsterX &rarr;
+    <section class="finish">
+        <h2>Setelah website tayang.</h2>
+        <p>Setelah pelunasan, Anda memiliki kode sumber proyek sepenuhnya. Kami juga mendampingi tim Anda selama masa garansi sesuai kesepakatan.</p>
+        <a href="{{ route('contact') }}">Diskusikan proyek
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M3 3h14v14"/></svg>
         </a>
     </section>
 </div>

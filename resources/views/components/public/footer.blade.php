@@ -1,9 +1,8 @@
 @php
     $companyName = \App\Models\SiteSetting::get('company_name', 'AsterX Solution');
-    $companyTagline = \App\Models\SiteSetting::get('company_tagline', 'Truly Made for You.');
     $companyDescription = \App\Models\SiteSetting::get(
         'company_description',
-        'Partner teknologi dan digital agency profesional yang merancang website, sistem web, dan solusi digital presisi untuk pertumbuhan bisnis Anda.'
+        'Kami merancang website dan sistem digital yang memudahkan Anda menjalankan bisnis sehari-hari.'
     );
     $logo = \App\Models\SiteSetting::get('logo_light');
 
@@ -38,203 +37,124 @@
             'url' => \App\Models\SiteSetting::get('social_tiktok'),
             'path' => 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
         ],
-    ], fn ($item) => !empty($item['url']));
+    ], fn ($item) => filter_var($item['url'] ?? '', FILTER_VALIDATE_URL) && preg_match('~^https?://~i', $item['url']));
 
-    $footerServices = \App\Models\Service::published()
-        ->orderBy('sort_order')
-        ->take(5)
-        ->get(['name', 'slug']);
+    $digits = preg_replace('/[^0-9]/', '', (string) $wa);
+    if (str_starts_with($digits, '0')) {
+        $digits = '62' . substr($digits, 1);
+    }
+    $location = trim((string) $address);
+    if ($city && !str_contains(strtolower($location), strtolower($city))) {
+        $location = trim($location . ', ' . $city, ', ');
+    }
 @endphp
+<style>
+.ax-end{margin:0;background:#0e203e;color:#d0dcf0;font:16px/1.6 dm}
 
-<footer class="relative bg-navy-900 border-t border-white/10">
-    {{-- Subtle top accent hairline --}}
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent" aria-hidden="true"></div>
+.ax-end{position:relative;overflow:hidden;isolation:isolate;padding:0 7%;background:linear-gradient(110deg,#0d1e39,#122b51)}
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+.ax-end:before{content:'';position:absolute;width:296px;height:296px;top:-28px;right:-61px;background:url("{{ asset('soft09/favicon.png') }}") center/contain no-repeat;opacity:.105;z-index:-1}
 
-            {{-- Kolom 1: Brand Identity --}}
-            <div class="sm:col-span-2 lg:col-span-4 space-y-5">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-lg">
-                    @if($logo)
-                        <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" width="129" height="36" loading="lazy" decoding="async" class="h-9 w-auto object-contain">
-                    @else
-                        <img src="{{ asset('images/logo-asterx-nav.png') }}" alt="{{ $companyName }}" width="129" height="36" loading="lazy" decoding="async" class="h-9 w-auto object-contain">
-                    @endif
-                </a>
+.ax-end section{display:grid;grid-template-columns:38% 31% 31%;padding:30px 0 25px}
 
-                <p class="text-xs font-semibold uppercase tracking-widest text-blue-300">
-                    {{ $companyTagline }}
-                </p>
+.ax-end img{width:155px;display:block}
+.ax-end p{max-width:340px;color:#bacbe4;margin:12px 0 14px}
+.ax-end aside{display:flex;gap:21px;color:white}
+.ax-end svg{width:20px;height:20px}
 
-                <p class="text-slate-300 text-sm leading-relaxed max-w-sm">
-                    {{ $companyDescription }}
-                </p>
-            </div>
+.ax-end h3{margin:0 0 12px;font-size:18px;font-weight:700;color:white}
 
-            {{-- Kolom 2: Quick Links --}}
-            <div class="lg:col-span-2">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Quick Links</h2>
-                <nav aria-label="Navigasi Footer">
-                    <ul class="space-y-2.5">
-                        <li>
-                            <a href="{{ route('home') }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                Home
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('about') }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                About Us
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('services.index') }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                Services
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('portfolio.index') }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                Portfolio
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('blog.index') }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                Blog
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('contact') }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                Contact
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
+.ax-end nav{display:grid;grid-template-columns:40% 50%;row-gap:8px}
 
-            {{-- Kolom 3: Our Services --}}
-            <div class="lg:col-span-3">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Our Services</h2>
-                <nav aria-label="Layanan Kami">
-                    <ul class="space-y-2.5">
-                        @foreach($footerServices as $svc)
-                            <li>
-                                <a href="{{ route('services.show', $svc->slug) }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                    {{ $svc->name }}
-                                </a>
-                            </li>
-                        @endforeach
-                        <li>
-                            <a href="{{ route('pricing') }}" class="inline-block text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                Paket &amp; Harga
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('services.index') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-300 hover:text-blue-200 transition-colors duration-200">
-                                Semua Layanan
-                                <span aria-hidden="true">&rarr;</span>
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
+.ax-end address{display:grid;gap:8px;font-style:normal}
 
-            {{-- Kolom 4: Contact & Social Media --}}
-            <div class="lg:col-span-3 space-y-5">
-                <div>
-                    <h2 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Contact &amp; Social</h2>
-                    <ul class="space-y-3">
-                        @if($email)
-                            <li>
-                                <a href="mailto:{{ $email }}" class="inline-flex items-start gap-2.5 text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200 break-all">
-                                    <svg class="w-4 h-4 mt-0.5 text-blue-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                    </svg>
-                                    <span>{{ $email }}</span>
-                                </a>
-                            </li>
-                        @endif
+.ax-end .line{display:flex;gap:8px;align-items:center}
 
-                        @if($wa)
-                            <li>
-                                <a href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-start gap-2.5 text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                    <svg class="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                                    </svg>
-                                    <span>WhatsApp: +{{ ltrim($wa, '+') }}</span>
-                                </a>
-                            </li>
-                        @elseif($phone)
-                            <li>
-                                <a href="tel:{{ $phone }}" class="inline-flex items-start gap-2.5 text-sm text-slate-300 hover:text-blue-300 transition-colors duration-200">
-                                    <svg class="w-4 h-4 mt-0.5 text-blue-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                                    </svg>
-                                    <span>{{ $phone }}</span>
-                                </a>
-                            </li>
-                        @endif
+.ax-end small{border-top:1px solid #ffffff29;display:flex;align-items:center;gap:30px;padding:14px 0 16px;font-size:14px;color:#b9cbe4}
 
-                        @if($address || $city)
-                            <li>
-                                <div class="flex items-start gap-2.5 text-sm text-slate-300">
-                                    <svg class="w-4 h-4 mt-0.5 text-blue-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    </svg>
-                                    <span>{{ implode(', ', array_filter([$address, $city])) }}</span>
-                                </div>
-                            </li>
-                        @endif
+.ax-end small span{margin-right:auto}
 
-                        @if(!$email && !$wa && !$phone && !$address && !$city)
-                            <li>
-                                <p class="text-sm text-slate-300 leading-relaxed mb-3">
-                                    Siap mendiskusikan kebutuhan sistem digital dan website bisnis Anda?
-                                </p>
-                                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-200 hover:text-white border border-blue-500/30 text-sm font-medium transition-colors duration-200">
-                                    Konsultasi Sekarang
-                                    <span aria-hidden="true">&rarr;</span>
-                                </a>
-                            </li>
-                        @endif
-                    </ul>
-                </div>
+@media(max-width:850px){.ax-end section{display:block;padding:26px 0 20px}
+.ax-end{font-size:15px}
+.ax-end img{width:133px}
+.ax-end p{margin:12px 0 14px}
+.ax-end h3{font-size:17px;margin:19px 0 8px}
+.ax-end nav{grid-template-columns:1fr 1fr;row-gap:3px}
+.ax-end address{gap:11px}
+.ax-end small{flex-wrap:wrap;gap:9px 20px;font-size:13px;padding:20px 0 29px}
+.ax-end small span{width:100%}
+.ax-end:before{width:242px;height:242px;top:auto;bottom:67px;right:-94px}
+}
 
-                @if(count($socials) > 0)
-                    <div class="pt-1">
-                        <p class="text-xs font-medium text-slate-400 mb-3">Ikuti Kami</p>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            @foreach($socials as $label => $social)
-                                <a href="{{ $social['url'] }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   aria-label="{{ $label }} {{ $companyName }}"
-                                   class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:bg-blue-600 hover:border-blue-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors duration-200">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="{{ $social['path'] }}"/>
-                                    </svg>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-            </div>
 
-        </div>
+.ax-end article {min-width:0;padding-right:18px}
+.ax-end img {object-fit:contain}
+.ax-end aside {flex-wrap:wrap}
+.ax-end svg {flex:none}
+.ax-end .line {min-width:0}
+.ax-end .line span {min-width:0}
+.ax-end a:hover {color:#8ccaff}
+.ax-end a:focus-visible {outline:2px solid #8ccaff;outline-offset:4px}
+.ax-end small {padding-right:58px}
+@media(max-width:850px){
+ .ax-end article {padding-right:0}
+ .ax-end small {padding:14px 64px 16px 0;gap:6px 14px}
+ .ax-end nav a {padding-block:5px}
+}
 
-        {{-- Bottom Bar --}}
-        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-slate-400 text-sm text-center sm:text-left">
-                &copy; {{ date('Y') }} {{ $companyName }}. All Rights Reserved.
-            </p>
-            <nav aria-label="Tautan Legal" class="flex items-center gap-6">
-                <a href="{{ route('privacy-policy') }}" class="text-slate-300 hover:text-white text-sm transition-colors duration-200">
-                    Privacy Policy
-                </a>
-                <a href="{{ route('terms') }}" class="text-slate-300 hover:text-white text-sm transition-colors duration-200">
-                    Terms &amp; Conditions
-                </a>
+.ax-end p:last-child {margin-bottom:0}
+</style>
+<footer class="ax-end">
+    <section>
+        <article>
+            <a href="{{ route('home') }}">
+                <img src="{{ $logo ? asset('storage/' . $logo) : asset('soft09/logo.png') }}" alt="{{ $companyName }}" width="155" height="43" loading="lazy">
+            </a>
+            <p>{{ $companyDescription }}</p>
+            @if(count($socials))
+                <aside aria-label="Media sosial">
+                    @foreach($socials as $label => $social)
+                        <a href="{{ $social['url'] }}" aria-label="{{ $label }}" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ $social['path'] }}"/></svg>
+                        </a>
+                    @endforeach
+                </aside>
+            @endif
+        </article>
+        <article>
+            <h3>Navigasi</h3>
+            <nav aria-label="Navigasi footer">
+                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('portfolio.index') }}">Portofolio</a>
+                <a href="{{ route('services.index') }}">Layanan</a>
+                <a href="{{ route('blog.index') }}">Blog</a>
+                <a href="{{ route('pricing') }}">Harga</a>
+                <a href="{{ route('about') }}">Tentang</a>
             </nav>
-        </div>
-    </div>
+        </article>
+        <article>
+            <h3><a href="{{ route('contact') }}">Hubungi kami</a></h3>
+            <address>
+                @if($email)
+                    <a class="line" href="mailto:{{ $email }}"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="#8ccaff" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span>{{ $email }}</span></a>
+                @endif
+                @if($digits)
+                    <a class="line" href="https://wa.me/{{ $digits }}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="#8ccaff" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1-4a9 9 0 1 1 3 3z M9 8c-1 2 3 7 6 7l1-2-2-1-1 1-3-3 1-1-1-2z"/></svg><span>{{ $wa }}</span></a>
+                @elseif($phone)
+                    <a class="line" href="tel:{{ $phone }}"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="#8ccaff" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-2 2A17 17 0 0 1 3 5q0-2 2-2z"/></svg><span>{{ $phone }}</span></a>
+                @endif
+                @if($location)
+                    <div class="line"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="#8ccaff" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>{{ $location }}</span></div>
+                @endif
+                @if(!$email && !$digits && !$phone)
+                    <a href="{{ route('contact') }}">Kirim pesan ↗</a>
+                @endif
+            </address>
+        </article>
+    </section>
+    <small>
+        <span>© {{ date('Y') }} {{ $companyName }}</span>
+        <a href="{{ route('privacy-policy') }}">Kebijakan Privasi</a>
+        <a href="{{ route('terms') }}">Syarat &amp; Ketentuan</a>
+    </small>
 </footer>

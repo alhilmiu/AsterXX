@@ -1,165 +1,127 @@
 @extends('layouts.public')
-
-@section('title', $portfolio->title . ' — Case Study AsterX Solution')
-@section('meta_description', $portfolio->summary ?: 'Studi kasus implementasi sistem dan website oleh AsterX Solution.')
-
+@section('title', $portfolio->seo_title ?: $portfolio->title . ' — AsterX Solution')
+@section('meta_description', $portfolio->seo_description ?: ($portfolio->summary ?: 'Studi kasus website dan sistem digital AsterX Solution.'))
+@push('head')
+<style>
+.ax-pf {color:#102241;overflow-wrap:anywhere}
+.ax-pf .pf-head,.ax-pf .pf-end {text-align:center;padding:clamp(122px,10vw,162px) 6% 52px;background:linear-gradient(white,#edf5ff)}
+.ax-pf .pf-head h1 {font-size:clamp(38px,5vw,76px);letter-spacing:-.055em;line-height:1.1;text-wrap:balance;max-width:990px;margin:16px auto}
+.ax-pf h2 {font-size:clamp(27px,2.35vw,38px);letter-spacing:-.04em;line-height:1.17;margin:12px 0}
+.ax-pf p {color:#495c72;line-height:1.65;white-space:pre-line}
+.ax-pf .pf-head p {max-width:680px;margin:auto;font-size:18px;text-wrap:balance}
+.ax-pf .pf-wrap {max-width:1180px;width:86%;margin:50px auto 72px}
+.ax-pf .pf-label {font-size:15px;font-weight:700;color:#214dc4}
+.ax-pf .pf-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 38px}
+.ax-pf .pf-frame {display:grid;width:100%;align-self:center;place-items:center;aspect-ratio:1.56;background:#e2edfc;padding:7%;border-radius:20px;overflow:hidden}
+.ax-pf .pf-frame img {width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;border-radius:8px}
+.ax-pf .pf-frame {grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.ax-pf :nth-child(3n+2)>.pf-frame {background:#f6e8de}
+.ax-pf :nth-child(3n)>.pf-frame {background:#dcefea}
+.ax-pf .pf-actions,.ax-pf .pf-tags {display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:22px}
+.ax-pf .pf-tags {gap:8px;margin-top:14px}
+.ax-pf .pf-tags span {font-size:13px;padding:5px 12px;border-radius:20px;background:#eff4fc;color:#345176}
+.ax-pf .pf-link {color:#214dc4;font-weight:700;display:inline-flex;align-items:center;gap:9px}
+.ax-pf .pf-link:after {content:'';width:15px;height:15px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 17L17 3M3 3H17V17' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.ax-pf .pf-button {background:#214dc4;color:white;display:inline-flex;align-items:center;padding:12px 21px;border-radius:40px;font-weight:700}
+.ax-pf .pf-button:hover {background:#102241}
+.ax-pf a:not(.pf-button):hover {text-decoration:underline;text-underline-offset:4px}
+.ax-pf .pf-end {padding:26px 6% 64px}
+.ax-pf .pf-end a {margin-top:16px}
+@media(max-width:800px){
+.ax-pf .pf-wrap {width:87%;margin:32px auto 48px}
+.ax-pf .pf-grid {grid-template-columns:1fr;gap:38px}
+.ax-pf .pf-head {padding:116px 6% 36px}
+.ax-pf .pf-head p {font-size:16px}
+.ax-pf .pf-actions {font-size:15px;gap:12px 16px}
+.ax-pf .pf-frame {border-radius:15px}
+}
+.ax-pf .pf-head .pf-actions {justify-content:center}
+.ax-pf .pf-cover {max-width:960px;margin:0 auto 42px}
+.ax-pf .pf-data {display:flex;flex-wrap:wrap;gap:24px 7%;padding:28px 0;border-block:1px solid #d5e0ef}
+.ax-pf dt {color:#526680;font-size:14px;margin-bottom:5px}
+.ax-pf dd {font-size:18px;font-weight:700}
+.ax-pf .pf-story {margin:48px 0}
+.ax-pf .pf-features {padding:30px;background:#eff5fe;border-radius:18px}
+.ax-pf ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 30px;padding:12px 0 0 18px;list-style:disc}
+.ax-pf li::marker {color:#214dc4}
+.ax-pf .pf-gallery {margin:54px 0 24px}
+.ax-pf figure:only-child {grid-column:1/-1}
+.ax-pf figcaption {margin-top:12px;color:#495c72}
+</style>
+@endpush
 @section('content')
-<div class="space-y-20 py-12 md:py-20">
-    <!-- Breadcrumb & Header Hero -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
-            <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
-            <span>/</span>
-            <a href="{{ route('portfolio.index') }}" class="hover:text-white transition-colors">Portfolio</a>
-            <span>/</span>
-            <span class="text-blue-400 font-semibold">{{ $portfolio->title }}</span>
-        </nav>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-8 space-y-6">
-                <div class="flex items-center gap-3">
-                    <span class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider">
-                        {{ $portfolio->category ?: 'Studi Kasus' }}
-                    </span>
-                    @if($portfolio->project_year)
-                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-mono">
-                            Tahun {{ $portfolio->project_year }}
-                        </span>
+@php
+    $url = trim((string) $portfolio->project_url);
+    $gallery = $portfolio->portfolioImages->filter(fn ($photo) => $photo->media?->path);
+@endphp
+<div class="ax-pf">
+    <div class="pf-head">
+        <nav class="pf-label" aria-label="Jejak halaman"><a href="{{ route('home') }}">Beranda</a> / <a href="{{ route('portfolio.index') }}">Portofolio</a></nav>
+        <h1>{{ $portfolio->title }}</h1>
+        <p>{{ $portfolio->summary }}</p>
+        @if(filter_var($url, FILTER_VALIDATE_URL) && preg_match('~^https?://~i', $url))
+            <div class="pf-actions"><a class="pf-link pf-button" href="{{ $url }}" target="_blank" rel="noopener noreferrer">Lihat website</a></div>
+        @endif
+    </div>
+    <div class="pf-wrap">
+        @if($portfolio->coverMedia?->path)
+            <a class="pf-frame pf-cover" href="{{ $portfolio->coverMedia->url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka sampul ukuran penuh">
+                <img src="{{ $portfolio->coverMedia->url }}" alt="{{ $portfolio->title }}" fetchpriority="high">
+            </a>
+        @endif
+        <dl class="pf-data">
+            <div><dt>Klien</dt><dd>{{ $portfolio->client_label ?: 'Dirahasiakan' }}</dd></div>
+            <div><dt>Kategori</dt><dd>{{ $portfolio->category ?: 'Proyek digital' }}</dd></div>
+            @if($portfolio->project_year)
+                <div><dt>Tahun</dt><dd>{{ $portfolio->project_year }}</dd></div>
+            @endif
+            @if(is_array($portfolio->technologies) && $portfolio->technologies)
+                <div><dt>Teknologi</dt><dd>
+                    @foreach($portfolio->technologies as $tech)
+                        {{ is_array($tech) ? ($tech['name'] ?? $tech['title'] ?? json_encode($tech)) : $tech }}{{ $loop->last ? '' : ' · ' }}
+                    @endforeach
+                </dd></div>
+            @endif
+        </dl>
+        @if($portfolio->challenge || $portfolio->solution)
+            <div class="pf-grid pf-story">
+                @foreach(['Tantangan' => $portfolio->challenge, 'Solusi' => $portfolio->solution] as $label => $text)
+                    @if($text)
+                        <section><h2>{{ $label }}</h2><p>{{ $text }}</p></section>
                     @endif
-                </div>
-
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                    {{ $portfolio->title }}
-                </h1>
-
-                <p class="text-lg text-slate-300 leading-relaxed">
-                    {{ $portfolio->summary }}
-                </p>
-
-                @if($portfolio->project_url)
-                    <div class="pt-2">
-                        <a href="{{ $portfolio->project_url }}" target="_blank" rel="noopener noreferrer" class="btn-primary py-3 px-6 text-xs inline-flex items-center gap-2">
-                            Kunjungi Live URL
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                @endforeach
+            </div>
+        @endif
+        @if(is_array($portfolio->features) && $portfolio->features)
+            <section class="pf-features">
+                <h2>Fitur utama</h2>
+                <ul>
+                    @foreach($portfolio->features as $feature)
+                        <li>{{ is_array($feature) ? ($feature['name'] ?? $feature['title'] ?? json_encode($feature)) : $feature }}</li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+        @if($gallery->isNotEmpty())
+            <h2 class="pf-gallery">Galeri proyek</h2>
+            <div class="pf-grid">
+                @foreach($gallery as $photo)
+                    <figure>
+                        <a class="pf-frame" href="{{ $photo->media->url }}" target="_blank" rel="noopener noreferrer">
+                            <img src="{{ $photo->media->url }}" loading="lazy" alt="{{ $photo->alt_text ?: ($photo->caption ?: $portfolio->title) }}">
                         </a>
-                    </div>
-                @endif
+                        @if($photo->caption)
+                            <figcaption>{{ $photo->caption }}</figcaption>
+                        @endif
+                    </figure>
+                @endforeach
             </div>
-
-            <!-- Meta Box -->
-            <div class="lg:col-span-4 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-5">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Informasi Proyek</h3>
-                
-                <div class="space-y-4 text-xs">
-                    <div class="flex justify-between py-2 border-b border-slate-800 text-slate-300">
-                        <span class="text-slate-400">Klien</span>
-                        <span class="font-semibold text-white">{{ $portfolio->client_label ?? 'Confidential' }}</span>
-                    </div>
-                    <div class="flex justify-between py-2 border-b border-slate-800 text-slate-300">
-                        <span class="text-slate-400">Kategori</span>
-                        <span class="font-semibold text-white">{{ ucfirst($portfolio->category) }}</span>
-                    </div>
-                    <div class="flex justify-between py-2 border-b border-slate-800 text-slate-300">
-                        <span class="text-slate-400">Peran Kami</span>
-                        <span class="font-semibold text-white">Full-Cycle Engineering</span>
-                    </div>
-                </div>
-
-                @if(!empty($portfolio->technologies) && is_array($portfolio->technologies))
-                    <div class="pt-3 border-t border-slate-800 space-y-2">
-                        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Teknologi Digunakan:</span>
-                        <div class="flex flex-wrap gap-1.5 pt-1">
-                            @foreach($portfolio->technologies as $tech)
-                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-[11px] font-mono text-blue-300 border border-slate-700/80">
-                                    {{ is_array($tech) ? ($tech['name'] ?? json_encode($tech)) : $tech }}
-                                </span>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Case Study Content -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="space-y-12">
-            <!-- Gallery / Media Preview -->
-            @if($portfolio->portfolioImages->isNotEmpty())
-                <div class="space-y-4">
-                    <h2 class="text-xl font-bold text-white">Dokumentasi Visual Antarmuka</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        @foreach($portfolio->portfolioImages as $img)
-                            @if($img->media && $img->media->file_path)
-                                <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/50">
-                                    <img src="{{ asset('storage/' . $img->media->file_path) }}" alt="{{ $img->caption ?? $portfolio->title }}" class="w-full h-auto object-cover">
-                                    @if($img->caption)
-                                        <div class="p-3 text-xs text-slate-400 border-t border-slate-800/80 bg-slate-950/40">
-                                            {{ $img->caption }}
-                                        </div>
-                                    @endif
-                                </div>
-                            @endif
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-
-            <!-- Challenge & Solution Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                @if($portfolio->challenge)
-                    <div class="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                        </div>
-                        <h2 class="text-2xl font-bold text-white">Tantangan Klien</h2>
-                        <div class="text-slate-300 text-sm leading-relaxed whitespace-pre-line">
-                            {{ $portfolio->challenge }}
-                        </div>
-                    </div>
-                @endif
-
-                @if($portfolio->solution)
-                    <div class="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                        </div>
-                        <h2 class="text-2xl font-bold text-white">Solusi Rekayasa Kami</h2>
-                        <div class="text-slate-300 text-sm leading-relaxed whitespace-pre-line">
-                            {{ $portfolio->solution }}
-                        </div>
-                    </div>
-                @endif
-            </div>
-
-            <!-- Features Built -->
-            @if(!empty($portfolio->features) && is_array($portfolio->features))
-                <div class="p-8 sm:p-10 rounded-3xl bg-slate-900/40 border border-slate-800 space-y-6">
-                    <h2 class="text-2xl font-bold text-white">Fitur Teknis yang Berhasil Dibangun</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        @foreach($portfolio->features as $item)
-                            <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-start gap-3">
-                                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                </svg>
-                                <span class="text-xs text-slate-300">{{ is_array($item) ? ($item['name'] ?? json_encode($item)) : $item }}</span>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-        </div>
-    </section>
-
-    <!-- Consultation CTA -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-        <h3 class="text-3xl font-extrabold text-white">Siap Membangun Solusi Digital Anda Sendiri?</h3>
-        <p class="text-slate-400 text-sm max-w-lg mx-auto">
-            Jadwalkan sesi konsultasi gratis bersama Lead Architect AsterX Solution untuk merencanakan transformasi digital bisnis Anda.
-        </p>
-        <a href="{{ route('contact') }}" class="btn-primary py-3.5 px-8 text-sm">
-            Mulai Diskusi &rarr;
-        </a>
+        @endif
+        <div class="pf-actions"><a class="pf-link" href="{{ route('portfolio.index') }}">Semua portofolio</a></div>
+    </div>
+    <section class="pf-end">
+        <h2>Ceritakan kebutuhan bisnis Anda.</h2>
+        <a class="pf-link pf-button" href="{{ route('contact') }}">Diskusikan proyek</a>
     </section>
 </div>
 @endsection

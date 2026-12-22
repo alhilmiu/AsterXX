@@ -76,7 +76,10 @@ class PageController extends Controller
 
     public function contact()
     {
-        $services = Service::published()->orderBy('sort_order')->get();
+        $services = Service::published()
+            ->with(['packages' => fn ($query) => $query->where('is_active', true)
+                ->select(['id', 'service_id', 'name'])])
+            ->orderBy('sort_order')->get();
         return view('public.contact', compact('services'));
     }
 
@@ -87,10 +90,27 @@ class PageController extends Controller
             'email'               => 'nullable|email|max:190',
             'phone'               => 'required|string|max:40',
             'company'             => 'nullable|string|max:190',
-            'service_interest_id' => 'nullable|exists:services,id',
+            'service_interest_id' => 'nullable|required_with:package_id|integer|min:1',
+            'package_id'          => 'nullable|integer|min:1',
             'budget_range'        => 'nullable|string|max:100',
             'message'             => 'required|string',
         ]);
+
+        $message = $validated['message'];
+        if (!empty($validated['service_interest_id'])) {
+            $service = Service::published()->find($validated['service_interest_id']);
+            if (!$service) {
+                return back()->withInput()->withErrors(['service_interest_id' => 'Layanan tidak tersedia. Silakan pilih ulang.']);
+            }
+
+            if (!empty($validated['package_id'])) {
+                $package = $service->packages()->where('is_active', true)->find($validated['package_id']);
+                if (!$package) {
+                    return back()->withInput()->withErrors(['package_id' => 'Paket tidak tersedia untuk layanan ini. Silakan pilih ulang.']);
+                }
+                $message = "Paket: {$package->name}\n\n" . $message;
+            }
+        }
 
         $lead = Lead::create([
             'lead_number'         => NumberingService::generate(NumberDocumentType::Lead),
@@ -100,7 +120,7 @@ class PageController extends Controller
             'company_name'        => $validated['company'] ?? null,
             'service_interest_id' => $validated['service_interest_id'] ?? null,
             'budget_label'        => $validated['budget_range'] ?? null,
-            'message'             => $validated['message'],
+            'message'             => $message,
             'source'              => LeadSource::Website,
             'status'              => LeadStatus::New,
         ]);
