@@ -10,12 +10,51 @@ final class AsterMedia
 {
     public static function client(): S3Client
     {
-        $disk = config('filesystems.disks.s3');
-        if (!config('filesystems.aster_cloud') ||
-            !preg_match('~^https://[a-z0-9.-]+\.storageapi\.dev/?$~iD', (string) $disk['endpoint']) ||
-            !preg_match('/^asterxx-media-[a-z0-9-]+$/D', (string) $disk['bucket']) ||
-            !$disk['key'] || !$disk['secret'] || !$disk['region']) {
-            throw new \RuntimeException('Konfigurasi bucket AsterXX belum lengkap.');
+        $disk = config('filesystems.disks.s3', []);
+        $issues = [];
+        $normalized = [];
+        if (!config('filesystems.aster_cloud')) {
+            $issues[] = 'ASTER_MEDIA_CLOUD=disabled';
+        }
+
+        // Log only field names and fixed status codes, never values.
+        foreach ([
+            'endpoint' => 'AWS_ENDPOINT',
+            'bucket' => 'AWS_BUCKET',
+            'region' => 'AWS_DEFAULT_REGION',
+            'key' => 'AWS_ACCESS_KEY_ID',
+            'secret' => 'AWS_SECRET_ACCESS_KEY',
+        ] as $field => $label) {
+            $raw = $disk[$field] ?? null;
+            if (!is_string($raw) || trim($raw) === '') {
+                $issues[] = $label.'=missing';
+                continue;
+            }
+            $value = trim($raw);
+            if ($value !== $raw) {
+                $normalized[] = $label;
+            }
+            if (str_contains($value, '${')) {
+                $issues[] = $label.'=reference';
+            } elseif (preg_match('/[[:space:][:cntrl:]]/', $value) ||
+                      in_array($value[0], ['"', "'"], true)) {
+                $issues[] = $label.'=format';
+            } elseif ($field === 'endpoint' &&
+                      !preg_match('~^https://[a-z0-9.-]+\.storageapi\.dev/?$~iD', $value)) {
+                $issues[] = $label.'=format';
+            } elseif ($field === 'bucket' &&
+                      !preg_match('/^asterxx-media-[a-z0-9-]+$/D', $value)) {
+                $issues[] = $label.'=format';
+            }
+            $disk[$field] = $value;
+        }
+
+        if ($issues) {
+            logger()->error('ASTER_MEDIA_INVALID '.implode(', ', $issues));
+            throw new \RuntimeException('Konfigurasi penyimpanan media tidak valid.');
+        }
+        if ($normalized) {
+            logger()->warning('ASTER_MEDIA_TRIMMED '.implode(', ', $normalized));
         }
 
         return new S3Client([
@@ -36,7 +75,7 @@ final class AsterMedia
         if (!preg_match('~^[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$~D', $path)) {
             abort(404);
         }
-        return ['Bucket' => config('filesystems.disks.s3.bucket'), 'Key' => 'public/'.$path];
+        return ['Bucket' => trim((string) config('filesystems.disks.s3.bucket')), 'Key' => 'public/'.$path];
     }
 
     public static function save(UploadedFile $file, string $dir, string $name): string
