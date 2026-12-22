@@ -1,0 +1,613 @@
+@font-face {
+    font-family: DM;
+    src: url(DMSans_400Regular.ttf);
+    font-display: swap;
+}
+
+@font-face {
+    font-family: DM;
+    src: url(DMSans_700Bold.ttf);
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Manrope;
+    src: url(Manrope_700Bold.ttf);
+    font-weight: 700;
+    font-display: swap;
+}
+
+html {
+    color-scheme: light;
+    scroll-padding-top: 110px;
+}
+
+body.relative {
+    --ink: #102241;
+    --blue: #214dc4;
+    background: white;
+    color: var(--ink);
+    font-family: DM,sans-serif;
+}
+
+#site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    background: white;
+}
+
+#site-header.shadow-lg {
+    background: #fffffff5;
+    box-shadow: 0 1px 0 #10224112;
+}
+
+.ax-bar,.ax-links,.ax-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ax-bar {
+    margin: auto;
+    width: 88.6%;
+    max-width: 1276px;
+    height: clamp(78px,7.4vw,106px);
+}
+
+.ax-brand {
+    width: clamp(110px,10.2vw,146px);
+    position: relative;
+}
+
+.ax-brand img {
+    width: 100%;
+    height: auto;
+}
+
+/* Mask the lettering only, leaving the multicolor X intact. */
+.ax-brand:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    mask: url(logo.png) center/contain no-repeat;
+    clip-path: polygon(0 0,79.5% 0,79.5% 50%,81.5% 70%,81.5% 100%,0 100%);
+}
+
+.ax-links {
+    gap: clamp(21px,3.2vw,46px);
+}
+
+.ax-links a:hover,#mobile-menu a:hover {
+    color: var(--blue);
+}
+
+.ax-pill {
+    display: inline-flex;
+    padding: 0 21px;
+    height: 51px;
+    background: var(--ink);
+    color: white;
+    font-weight: 700;
+    border-radius: 60px;
+    gap: 15px;
+    transition: background .2s;
+}
+
+.ax-pill:hover {
+    background: #143aa2;
+}
+
+#mobile-menu-toggle,#mobile-menu,.ax-small {
+    display: none;
+}
+
+.ax-hero {
+    text-align: center;
+    overflow: hidden;
+    padding-top: clamp(139px,12.2vw,176px);
+    background: linear-gradient(white 6%,#eef5ff 43%,#d4e3fb);
+}
+
+.ax-hero h1 {
+    font: 700 min(5.56vw,80px)/1.09 Manrope,sans-serif;
+    letter-spacing: -.056em;
+}
+
+.ax-hero p {
+    margin: 24px auto 0;
+    color: #495c72;
+    font-size: clamp(16px,1.46vw,21px);
+    line-height: 1.6;
+    width: 88%;
+    text-wrap: balance;
+}
+
+.ax-hero .ax-pill {
+    margin-top: 28px;
+    background: var(--blue);
+    height: 55px;
+}
+
+.ax-hero .ax-pill:hover {
+    background: var(--ink);
+}
+
+.ax-work {
+    position: relative;
+    display: block;
+    margin: 42px auto 0;
+    max-width: 1440px;
+    aspect-ratio: 3/1;
+}
+
+.ax-work img {
+    position: absolute;
+    background: white;
+    border: 1px solid #b4c9e8;
+    border-radius: min(1vw,14px);
+    padding: min(.7vw,10px);
+    width: 36%;
+    height: auto;
+    top: 10%;
+}
+
+.ax-left {
+    left: 3.3%;
+    transform: rotate(-7deg);
+}
+
+.ax-right {
+    right: 3.3%;
+    transform: rotate(7deg);
+}
+
+img.ax-center {
+    left: 27.9%;
+    width: 44.2%;
+    top: 0;
+}
+
+body:has(.ax-hero):has(#site-header:not(.shadow-lg)) > a[aria-label="Chat via WhatsApp"] {
+    visibility: hidden;
+}
+
+@media(max-width:1023px){
+    .ax-bar .ax-pill,.ax-links {
+        display: none;
+    }
+
+    #mobile-menu-toggle {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-right: -8px;
+    }
+
+    #mobile-menu:not(.hidden) {
+        display: grid;
+        padding: 0 6% 18px;
+        max-height: calc(100dvh - 78px);
+        overflow: auto;
+        box-shadow: 0 16px 24px #10224110;
+    }
+
+    #mobile-menu a {
+        padding: 12px 0;
+        border-top: 1px solid #dae5f2;
+    }
+
+}
+@media(max-width:700px){
+    .ax-bar {
+        width: 87%;
+    }
+
+    .ax-wide {
+        display: none;
+    }
+
+    .ax-small {
+        display: block;
+    }
+
+    .ax-hero {
+        padding-top: 34vw;
+    }
+
+    .ax-hero h1 {
+        font-size: min(11.28vw,62px);
+        line-height: 1.14;
+    }
+
+    .ax-hero p {
+        font-size: clamp(14px,3.85vw,19px);
+        margin-top: 22px;
+        max-width: 25em;
+        text-wrap: wrap;
+    }
+
+    .ax-hero .ax-pill {
+        margin-top: 27px;
+    }
+
+    .ax-work {
+        margin-top: 44px;
+        aspect-ratio: 1.045;
+    }
+
+    .ax-work img {
+        width: 61%;
+        top: 4%;
+        padding: 1.3%;
+        border-radius: 2vw;
+    }
+
+    .ax-left {
+        left: -12%;
+    }
+
+    .ax-right {
+        right: -12%;
+    }
+
+    img.ax-center {
+        width: 86.6%;
+        left: 6.7%;
+        top: 26%;
+    }
+
+}
+/* Public content only. Footer keeps the dark palette. */
+main {
+    --color-slate-950: #f3f7fe;
+    --color-slate-900: #f4f8ff;
+    --color-slate-800: #dce7f5;
+    --color-slate-700: #bacbe2;
+    --color-slate-600: #687d95;
+    --color-slate-500: #526680;
+    --color-slate-400: #526680;
+    --color-slate-300: #455a74;
+    --color-slate-200: #324965;
+    --color-slate-100: #183152;
+    --color-secondary-text: #455a74;
+    --color-primary-text: var(--ink);
+    --color-card-bg: #f5f8fe;
+    --color-secondary-bg: #eef5ff;
+    --color-primary-bg: white;
+}
+
+main :is(.text-white,.text-transparent,.text-gray-100,.text-gray-200) {
+    color: var(--ink);
+}
+
+main .bg-clip-text, main [class*="bg-[radial"] {
+    background: none;
+}
+
+main :is(.bg-gradient-to-r,.bg-gradient-to-b):not(.bg-clip-text) {
+    background: linear-gradient(#f7faff,#e3efff);
+}
+
+main :is(.text-blue-200,.text-blue-300,.text-blue-400,.text-indigo-300,.text-cyan-300,.text-cyan-400) {
+    color: #204eb6;
+}
+
+main :is(.text-emerald-300,.text-emerald-400) {
+    color: #086549;
+}
+
+main :is(.text-rose-400,.text-red-400) {
+    color: #b22342;
+}
+
+main :is(.btn-primary,.btn-primary-action,.bg-blue-600) {
+    background: var(--blue);
+    color: white;
+    box-shadow: none;
+}
+
+main :is(.btn-secondary,.btn-secondary-action) {
+    background: white;
+    color: var(--ink);
+    border: 1px solid #b7c9de;
+}
+
+main :is(.btn-primary,.btn-secondary,.btn-primary-action,.btn-secondary-action) {
+    border-radius: 40px;
+}
+
+main :is(.btn-primary,.btn-secondary,.btn-primary-action,.btn-secondary-action):hover {
+    background: var(--ink);
+    color: white;
+}
+
+main :is(input,textarea,select,option) {
+    background: white;
+    color: var(--ink);
+    border-color: #bbcae0;
+}
+
+main :is(input,textarea)::placeholder {
+    color: #63758b;
+}
+
+main :is(h1,h2,h3) {
+    font-family: Manrope,sans-serif;
+    letter-spacing: -.035em;
+    font-weight: 700;
+}
+
+main .glass-card {
+    background: #f4f8ff;
+    border-color: #dce7f5;
+}
+
+main .prose {
+    color: #364c68;
+    --tw-prose-invert-headings: var(--ink);
+    --tw-prose-invert-body: #364c68;
+    --tw-prose-invert-bold: var(--ink);
+    --tw-prose-invert-links: var(--blue);
+}
+
+@media(prefers-reduced-motion:reduce){html.scroll-smooth{scroll-behavior:auto}}
+footer {
+    color: #e7efff;
+}
+
+main a[class*="hover:text-white"]:hover {
+    color: var(--blue);
+}
+
+main :is(.text-blue-100,.text-indigo-400,.text-blue-500) {
+    color: #194cae;
+}
+
+main .bg-blue-600.text-white {
+    color: white;
+}
+
+main a:focus-visible, #site-header :focus-visible {
+    outline: 3px solid #4186ef;
+    outline-offset: 4px;
+}
+
+
+/* Sesuaikan ruang hero dengan tinggi area browser laptop. */
+@media (min-width: 1024px) {
+    .ax-bar { height: clamp(66px, 10.5vh, 88px); }
+    .ax-brand { width: clamp(118px, 18.8vh, 142px); }
+    .ax-bar .ax-pill { height: clamp(42px, 6.6vh, 49px); font-size: 15px; }
+    .ax-hero { padding-top: clamp(88px, 14.5vh, 152px); }
+    .ax-hero h1 {
+        font-size: clamp(42px, min(5.5vw, 8.45vh), 82px);
+        line-height: 1.12;
+        letter-spacing: -.045em;
+        word-spacing: .04em;
+    }
+    .ax-hero p {
+        margin-top: clamp(10px, 1.9vh, 22px);
+        font-size: clamp(16px, 2.45vh, 20px);
+        line-height: 1.5;
+    }
+    .ax-hero .ax-pill {
+        margin-top: clamp(14px, 2.6vh, 26px);
+        height: clamp(44px, 6.9vh, 54px);
+    }
+    .ax-work {
+        margin-top: clamp(21px, 4vh, 40px);
+        width: min(91%, clamp(750px, 140vh, 1360px));
+    }
+}
+
+.ax-page .ax-hero h1 { -webkit-text-stroke: .016em currentColor; }
+@media (max-width:1023px) {
+    .ax-page .ax-work { width:95%; }
+    .ax-page .ax-hero h1 { font-size:6vw; }
+}
+@media (max-width:700px) {
+    .ax-page .ax-hero h1 { font-size:min(11.65vw,65px); }
+}
+
+/* Hanya daftar layanan, tanpa mengubah FAQ. */
+.ax-page section.wrap.split:has(article) {
+    display:block;
+    padding-block:clamp(54px,6vw,84px);
+}
+.ax-page .split:has(article) > div:first-child {
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    column-gap:24px;
+    margin-bottom:40px;
+}
+.ax-page .split:has(article) b { grid-column:1/-1; }
+.ax-page .split:has(article) h2 { font-size:clamp(34px,3.6vw,52px); }
+.ax-page .split:has(article) > div:last-child {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(30px,5vw,76px);
+}
+.ax-page .split article, .ax-page .split article:first-child {
+    border-top:1px solid #cdd9eb;
+    border-bottom:0;
+    padding:26px 0;
+    grid-template-columns:24px minmax(0,1fr) 18px;
+    gap:14px;
+    position:relative;
+}
+.ax-page .split article h3 { font-size:clamp(20px,1.6vw,24px); text-wrap:pretty; }
+.ax-page .split article p { font-size:16px; margin-top:10px; }
+.ax-page .split article :is(small,span) { padding-top:4px; }
+.ax-page .split article a::after { content:""; position:absolute; inset:0; }
+.ax-page .split article:hover h3 { color:var(--blue); }
+@media(max-width:840px) {
+    .ax-page .split:has(article) > div:first-child { display:block; margin-bottom:24px; }
+    .ax-page .split:has(article) > div:last-child { grid-template-columns:1fr; margin-top:0; }
+    .ax-page .split article, .ax-page .split article:first-child { gap:9px; padding:20px 0; }
+    .ax-page .split article p { font-size:15px; }
+}
+
+/* AsterX — Tahap 14. Tambahkan satu kali di akhir site.css */
+:where(header, main, footer) :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid #3675ed;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 3px white;
+}
+
+@keyframes ax14-title {
+    from { opacity: .65; translate: 0 8px }
+    to { opacity: 1; translate: 0 0 }
+}
+@keyframes ax14-section {
+    from { opacity: .8; translate: 0 10px }
+    to { opacity: 1; translate: 0 0 }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    main h1 {
+        animation: ax14-title 420ms cubic-bezier(.2,.75,.25,1);
+    }
+
+    :where(header nav, footer) a {
+        text-underline-offset: .32em;
+        text-decoration-thickness: 1px;
+    }
+
+    :where(header, main, footer) :is(a, button) {
+        transition: color .18s, background-color .18s, border-color .18s,
+                    box-shadow .22s, transform .24s, translate .2s;
+    }
+
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 18%) {
+        main :is(.ax-about .values, .ax-about .finish, .ax-journal .story,
+                 .ax-doc article section, .ax-talk .channels, section > h2) {
+            animation: ax14-section linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 18%;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        :where(header nav, footer) a:not(:has(img)):hover {
+            text-decoration-line: underline;
+        }
+        main :is(a[href^="https://wa.me"], button[type="submit"]:enabled,
+                 .case-link, .read):hover {
+            translate: 0 -2px;
+        }
+        .ax-journal .cover { overflow: hidden }
+        .ax-journal .cover img { transition: scale .45s ease }
+        .ax-journal .story:has(a:hover) .cover img { scale: 1.025 }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root { scroll-behavior: auto !important }
+    :where(header, main, footer) :is(a, button, h1, img) {
+        transition-duration: 0s !important;
+        animation: none !important;
+    }
+}
+
+/* AsterX Motion Plus — tambahkan sekali setelah Tahap 14 */
+#site-header.shadow-lg {
+    background-color: rgba(255,255,255,.94);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 #10224110, 0 6px 22px #1022410d;
+}
+@keyframes ax-open-card {
+    from { translate: var(--ax-entry-x,0%) 18px; opacity: .45; }
+}
+@keyframes ax-page-out { to { opacity: 0 } }
+@keyframes ax-page-in { from { opacity: 0 } }
+@media screen and (prefers-reduced-motion: no-preference) {
+    #site-header { transition: background-color .23s, box-shadow .23s }
+    #site-header .ax-bar { transition: height .24s ease }
+    @media (min-width: 1024px) {
+        #site-header.shadow-lg .ax-bar { height: clamp(58px,9vh,76px) }
+    }
+    .ax-hero .ax-project img.ax-left { --ax-entry-x: 16% }
+    .ax-hero .ax-project img.ax-right { --ax-entry-x: -16% }
+    .ax-hero .ax-project img:is(.ax-left,.ax-right,.ax-center) {
+        animation: ax-open-card .72s cubic-bezier(.2,.75,.2,1) .15s backwards;
+        transition: translate .26s ease, box-shadow .26s, border-color .26s;
+    }
+    .ax-hero .ax-project img.ax-center { animation-delay: .03s }
+    @media (hover:hover) and (pointer:fine) {
+        .ax-hero .ax-project:hover img { translate: 0 -5px }
+    }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: ax-page-out .16s ease-out both }
+    ::view-transition-new(root) { animation: ax-page-in .2s ease-in both }
+}
+
+/* ASTERX — SUBTLE GRID HERO */
+
+.ax-page .ax-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f4f8ff 35%,
+        #e4efff 75%,
+        #ffffff 100%
+    );
+}
+
+.ax-page .ax-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(60, 120, 230, 0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(60, 120, 230, 0.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        transparent 12%,
+        black 85%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        transparent 12%,
+        black 85%
+    );
+}
+
+@media (max-width: 768px) {
+    .ax-page .ax-hero::before {
+        background-size: 30px 30px;
+        opacity: 0.65;
+    }
+}
+
+/* Jarak hero pada ponsel */
+@media (max-width:700px) {
+    .ax-page .ax-hero { padding-top:clamp(100px,30vw,128px) }
+    .ax-page .ax-work { margin-top:30px }
+}
+@media (max-width:700px) and (max-height:740px) {
+    .ax-page .ax-hero { padding-top:96px }
+    .ax-page .ax-hero p { margin-top:14px }
+    .ax-page .ax-hero .ax-pill { margin-top:17px; height:46px }
+    .ax-page .ax-work { margin-top:20px }
+}

@@ -32,25 +32,18 @@
     <meta name="twitter:title" content="@yield('og_title', $companyName . ' — Truly Made for You.')">
     <meta name="twitter:description" content="@yield('og_description', $defaultMetaDesc)">
 
-    {{-- Non-render-blocking Google Fonts (Inter) --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    </noscript>
-
     {{-- Favicon --}}
     @if($favicon)
         <link rel="icon" type="image/png" href="{{ asset('storage/' . $favicon) }}">
     @else
-        <link rel="icon" type="image/png" href="{{ asset('images/icon-asterx-sm.png') }}">
-        <link rel="apple-touch-icon" href="{{ asset('images/favicon-asterx.png') }}">
+        <link rel="icon" type="image/png" href="{{ asset('soft09/favicon.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('soft09/favicon.png') }}">
     @endif
 
     {{-- Vite Assets (Lightweight Public JS Bundle) --}}
     @vite(['resources/css/app.css', 'resources/js/public.js'])
 
+    <link rel="stylesheet" href="{{ asset('soft09/site.css') }}">
     @stack('head')
 </head>
 <body class="bg-navy-950 text-gray-100 font-sans relative">
@@ -58,70 +51,36 @@
     <div id="scroll-sentinel" class="absolute top-0 left-0 h-12 w-px pointer-events-none" aria-hidden="true"></div>
 
     {{-- ═══════════════ NAVBAR ═══════════════ --}}
-    <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-transparent">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-
-                {{-- Logo --}}
-                <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0" aria-label="{{ $companyName }} Home">
-                    @if($logo)
-                        <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" width="143" height="40" fetchpriority="high" decoding="async" class="h-8 md:h-10 w-auto object-contain">
-                    @else
-                        <img src="{{ asset('images/logo-asterx-nav.png') }}" alt="{{ $companyName }}" width="143" height="40" fetchpriority="high" decoding="async" class="h-8 md:h-10 w-auto object-contain">
-                    @endif
-                </a>
-
-                {{-- Desktop Navigation --}}
-                <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi Utama">
-                    <a href="{{ route('home') }}" class="nav-link px-4 py-2 rounded-lg {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
-                    <a href="{{ route('services.index') }}" class="nav-link px-4 py-2 rounded-lg {{ request()->routeIs('services.*') ? 'active' : '' }}">Layanan</a>
-                    <a href="{{ route('pricing') }}" class="nav-link px-4 py-2 rounded-lg {{ request()->routeIs('pricing') ? 'active' : '' }}">Harga</a>
-                    <a href="{{ route('portfolio.index') }}" class="nav-link px-4 py-2 rounded-lg {{ request()->routeIs('portfolio.*') ? 'active' : '' }}">Portfolio</a>
-                    <a href="{{ route('blog.index') }}" class="nav-link px-4 py-2 rounded-lg {{ request()->routeIs('blog.*') ? 'active' : '' }}">Blog</a>
-                    <a href="{{ route('about') }}" class="nav-link px-4 py-2 rounded-lg {{ request()->routeIs('about') ? 'active' : '' }}">Tentang</a>
-                </nav>
-
-                {{-- CTA Button --}}
-                <div class="hidden md:flex items-center gap-4">
-                    <a href="{{ route('contact') }}" class="btn-primary text-sm py-2.5 px-5">
-                        Konsultasi Gratis
-                    </a>
-                </div>
-
-                {{-- Mobile Menu Toggle --}}
-                <button type="button"
-                        id="mobile-menu-toggle"
-                        aria-controls="mobile-menu"
-                        aria-expanded="false"
-                        class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
-                        aria-label="Toggle Menu">
-                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-
-            </div>
-        </div>
-
-        {{-- Mobile Menu --}}
-        <div id="mobile-menu" class="hidden md:hidden bg-navy-900/98 backdrop-blur-md border-t border-white/10">
-            <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Navigasi Mobile">
-                <a href="{{ route('home') }}" class="nav-link px-4 py-3 rounded-lg block">Home</a>
-                <a href="{{ route('services.index') }}" class="nav-link px-4 py-3 rounded-lg block">Layanan</a>
-                <a href="{{ route('pricing') }}" class="nav-link px-4 py-3 rounded-lg block">Harga</a>
-                <a href="{{ route('portfolio.index') }}" class="nav-link px-4 py-3 rounded-lg block">Portfolio</a>
-                <a href="{{ route('blog.index') }}" class="nav-link px-4 py-3 rounded-lg block">Blog</a>
-                <a href="{{ route('about') }}" class="nav-link px-4 py-3 rounded-lg block">Tentang</a>
-                <div class="pt-3 border-t border-white/10">
-                    <a href="{{ route('contact') }}" class="btn-primary w-full text-sm">
-                        Konsultasi Gratis
-                    </a>
-                </div>
+    <header id="site-header">
+        <div class="ax-bar">
+            <a href="{{ route('home') }}" class="ax-brand">
+                <img src="{{ asset('soft09/logo.png') }}" width="146" height="41" alt="{{ $companyName }}">
+            </a>
+            <nav class="ax-links" aria-label="Utama">
+                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('services.index') }}">Layanan</a>
+                <a href="{{ route('pricing') }}">Harga</a>
+                <a href="{{ route('portfolio.index') }}">Portofolio</a>
+                <a href="{{ route('blog.index') }}">Blog</a>
+                <a href="{{ route('about') }}">Tentang</a>
             </nav>
+            <a class="ax-pill" href="{{ route('contact') }}">Hubungi kami <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+            <button type="button" id="mobile-menu-toggle" aria-label="Menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+                <svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path id="menu-icon-open" d="M1 10H27M1 18H27"/>
+                    <path id="menu-icon-close" class="hidden" d="M4 4L24 24M4 24L24 4"/>
+                </svg>
+            </button>
         </div>
+        <nav id="mobile-menu" class="hidden" aria-label="Navigasi seluler">
+            <a href="{{ route('home') }}">Beranda</a>
+            <a href="{{ route('services.index') }}">Layanan</a>
+            <a href="{{ route('pricing') }}">Harga</a>
+            <a href="{{ route('portfolio.index') }}">Portofolio</a>
+            <a href="{{ route('blog.index') }}">Blog</a>
+            <a href="{{ route('about') }}">Tentang</a>
+            <a href="{{ route('contact') }}">Hubungi kami ↗</a>
+        </nav>
     </header>
 
     {{-- ═══════════════ MAIN CONTENT ═══════════════ --}}

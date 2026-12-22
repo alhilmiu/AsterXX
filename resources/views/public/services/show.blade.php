@@ -3,212 +3,152 @@
 @section('title', $service->seo_title ?: $service->name . ' — AsterX Solution')
 @section('meta_description', $service->seo_description ?: ($service->short_description ?: 'Layanan ' . $service->name . ' profesional dari AsterX Solution.'))
 
+@push('head')
+<style>
+.ax-sv {color:#102241;overflow-wrap:anywhere}
+.ax-sv .intro,.ax-sv .end {background:linear-gradient(#fff,#e8f1ff);padding:clamp(128px,11vw,174px) 6% 56px;text-align:center}
+.ax-sv .end {padding:46px 6% 68px}
+.ax-sv h1 {font-size:clamp(36px,4.5vw,68px);line-height:1.1;letter-spacing:-.05em;margin:18px auto;max-width:990px;text-wrap:balance}
+.ax-sv h2 {font-size:clamp(30px,3.1vw,47px);line-height:1.16;letter-spacing:-.045em;text-wrap:balance}
+.ax-sv h3 {font-size:23px;line-height:1.25;margin:10px 0}
+.ax-sv p,.ax-sv li {line-height:1.65;color:#495c72}
+.ax-sv .intro p,.ax-sv .end p {max-width:660px;margin:16px auto 0;font-size:18px;text-wrap:balance}
+.ax-sv .bound {width:86%;max-width:1180px;margin:auto;padding:64px 0}
+.ax-sv .links {display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
+.ax-sv .intro .links,.ax-sv .end .links {justify-content:center}
+.ax-sv .cta {display:inline-flex;align-items:center;gap:15px;border-radius:40px;background:#214dc4;color:white;font-weight:700;padding:13px 22px}
+.ax-sv .cta:hover {background:#102241}
+.ax-sv .link,.ax-sv small {color:#214dc4;font-weight:700}
+.ax-sv .link:hover,.ax-sv h2 a:hover {text-decoration:underline;text-underline-offset:4px}
+.ax-sv .cta:after,.ax-sv .go:after {content:"";display:inline-block;width:15px;height:15px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 17L17 3M3 3H17V17' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.ax-sv .go:after {margin-left:10px;vertical-align:middle}
+.ax-sv .tint {background:#f4f8ff}
+.ax-sv .gridset {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:32px}
+.ax-sv .line {border-top:1px solid #cbd9ed;padding:22px 0 0}
+.ax-sv ul {padding:0;list-style:none;display:grid;gap:9px;margin-top:20px}
+.ax-sv li {padding-left:22px;position:relative;font-size:15px}
+.ax-sv li:before {content:"";position:absolute;top:7px;left:2px;width:6px;height:10px;border:solid #214dc4;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+@media(max-width:760px){
+.ax-sv .intro {padding:114px 6% 38px}
+.ax-sv .intro p,.ax-sv .end p {font-size:16px}
+.ax-sv .bound {width:87%;padding:42px 0}
+.ax-sv .end {padding:34px 6% 52px}
+.ax-sv .gridset {gap:20px}
+}
+.ax-sv .overview {display:grid;grid-template-columns:32% 1fr;gap:6%}
+.ax-sv .overview p {white-space:pre-line}
+.ax-sv .overview img {width:100%;margin-top:22px;border-radius:14px}
+.ax-sv .plan {display:flex;flex-direction:column;background:white;border:1px solid #cfddf1;border-radius:20px;padding:clamp(20px,2vw,32px)}
+.ax-sv .featured {border:2px solid #214dc4}
+.ax-sv .price {font:700 clamp(24px,2vw,32px)/1.3 Manrope,sans-serif;letter-spacing:-.04em;margin:18px 0 4px}
+.ax-sv .plan .links {padding-top:26px;margin-top:auto}
+.ax-sv .plan .cta {justify-content:center;width:100%}
+.ax-sv .case img {width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:18px}
+.ax-sv .case:hover h3 {color:#214dc4}
+.ax-sv #packages {scroll-margin-top:12px}
+.ax-sv .note {font-size:15px;margin-top:14px}
+@media(max-width:760px){.ax-sv .overview {display:block}.ax-sv .overview h2 {margin-bottom:20px}}
+</style>
+@endpush
 @section('content')
-<div class="space-y-20 py-12 md:py-20">
-    <!-- Breadcrumb & Header Hero -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
-            <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
-            <span>/</span>
-            <a href="{{ route('services.index') }}" class="hover:text-white transition-colors">Layanan</a>
-            <span>/</span>
-            <span class="text-blue-400 font-semibold">{{ $service->name }}</span>
+<div class="ax-sv">
+    <div class="intro">
+        <nav aria-label="Jejak halaman">
+            <a href="{{ route('home') }}">Beranda</a> / <a class="link" href="{{ route('services.index') }}">Layanan</a>
         </nav>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-8 space-y-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                    Solusi Spesialis
-                </div>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                    {{ $service->name }}
-                </h1>
-                <p class="text-lg text-slate-300 leading-relaxed">
-                    {{ $service->short_description ?? 'Layanan profesional dengan standar rekayasa software teruji dari AsterX Solution.' }}
-                </p>
-                <div class="flex flex-wrap gap-4 pt-2">
-                    <a href="{{ route('contact') }}?service={{ $service->id }}" class="btn-primary py-3 px-6 text-sm">
-                        Konsultasikan Project Ini &rarr;
-                    </a>
-                    <a href="#packages" class="btn-secondary py-3 px-6 text-sm">
-                        Lihat Pilihan Paket
-                    </a>
-                </div>
-            </div>
-
-            <div class="lg:col-span-4 p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Ikhtisar Layanan</h3>
-                <div class="space-y-3 text-xs">
-                    <div class="flex justify-between py-2 border-b border-slate-800 text-slate-300">
-                        <span>Kategori</span>
-                        <span class="font-semibold text-white">Software & Web Development</span>
-                    </div>
-                    <div class="flex justify-between py-2 border-b border-slate-800 text-slate-300">
-                        <span>Pilihan Paket</span>
-                        <span class="font-semibold text-white">{{ $service->packages->count() }} Paket</span>
-                    </div>
-                    <div class="flex justify-between py-2 border-b border-slate-800 text-slate-300">
-                        <span>SLA Dukungan</span>
-                        <span class="font-semibold text-white">Dedicated Engineer</span>
-                    </div>
-                    <div class="flex justify-between py-2 text-slate-300">
-                        <span>Garansi Maintenance</span>
-                        <span class="font-semibold text-emerald-400">Tersedia</span>
-                    </div>
-                </div>
-            </div>
+        <h1>{{ $service->name }}</h1>
+        <p>{{ $service->short_description }}</p>
+        <div class="links">
+            <a class="cta" href="{{ route('contact', ['service' => $service->id]) }}">Diskusikan proyek</a>
+            @if($service->packages->isNotEmpty())
+                <a class="link" href="#packages">Lihat paket ({{ $service->packages->count() }})</a>
+            @endif
         </div>
-    </section>
-
-    <!-- Main Content & Features -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div class="lg:col-span-8 space-y-10">
-                <div class="p-8 sm:p-10 rounded-3xl bg-slate-900/50 border border-slate-800/80 space-y-6">
-                    <h2 class="text-2xl font-bold text-white">Deskripsi Lengkap</h2>
-                    <div class="prose prose-invert prose-slate max-w-none text-slate-300 leading-relaxed text-sm sm:text-base space-y-4">
-                        @if($service->description)
-                            {!! nl2br(e($service->description)) !!}
-                        @else
-                            <p>AsterX Solution menghadirkan solusi {{ $service->name }} yang dirancang khusus untuk meningkatkan skalabilitas, kecepatan akses, dan keamanan aset digital bisnis Anda.</p>
-                            <p>Setiap baris kode dioptimalkan untuk efisiensi resource, performa loading ultra-cepat, dan kemudahan pengembangan fitur di masa mendatang tanpa menimbulkan technical debt.</p>
-                        @endif
-                    </div>
-                </div>
-
-                @if(!empty($service->features) && is_array($service->features))
-                    <div class="space-y-6">
-                        <h2 class="text-2xl font-bold text-white">Fitur & Keunggulan Utama</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            @foreach($service->features as $feat)
-                                <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800/80 flex items-start gap-3.5">
-                                    <div class="p-1.5 rounded-lg bg-blue-500/10 text-blue-400 shrink-0 mt-0.5">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-sm font-semibold text-white">
-                                            {{ is_array($feat) ? ($feat['title'] ?? json_encode($feat)) : $feat }}
-                                        </h3>
-                                        @if(is_array($feat) && !empty($feat['description']))
-                                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">{{ $feat['description'] }}</p>
-                                        @endif
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
+    </div>
+    @if($service->description || $service->imageMedia || (is_array($service->features) && $service->features))
+        <section class="bound overview">
+            <div>
+                <h2>Tentang layanan ini.</h2>
+                @if($service->imageMedia)
+                    <img src="{{ $service->imageMedia->url }}" alt="{{ $service->name }}" loading="lazy">
                 @endif
             </div>
-
-            <!-- Sidebar -->
-            <div class="lg:col-span-4 space-y-8">
-                <div class="p-6 rounded-2xl bg-gradient-to-b from-blue-900/20 to-slate-900/60 border border-blue-500/20 space-y-5">
-                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">Diskusi Kebutuhan Khusus</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">
-                        Punya workflow unik atau integrasi sistem ERP eksternal? Konsultasikan arsitektur impian Anda bersama Senior Solution Architect kami.
-                    </p>
-                    <a href="{{ route('contact') }}?service={{ $service->id }}" class="btn-primary w-full text-xs py-2.5">
-                        Ajukan Pertanyaan Teknis
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Packages Section -->
-    <section id="packages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
-            <h2 class="text-3xl font-extrabold text-white">Paket & Investasi</h2>
-            <p class="text-slate-400 text-sm">Pilih paket yang paling sesuai dengan target dan skala pertumbuhan bisnis Anda.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @forelse($service->packages as $pkg)
-                <div class="relative flex flex-col justify-between p-8 rounded-2xl bg-slate-900/70 border {{ $pkg->is_featured ? 'border-blue-500 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500' : 'border-slate-800' }} space-y-6">
-                    @if($pkg->is_featured)
-                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold tracking-wider uppercase">
-                            Paling Populer
-                        </div>
-                    @endif
-
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">{{ $pkg->name }}</h3>
-                            <p class="text-xs text-slate-400 mt-1">{{ $pkg->description }}</p>
-                        </div>
-
-                        <div class="pt-4 border-t border-slate-800">
-                            <div class="flex items-baseline gap-1">
-                                <span class="text-xs text-slate-400 font-semibold">Rp</span>
-                                <span class="text-3xl font-extrabold text-white">{{ number_format($pkg->price, 0, ',', '.') }}</span>
-                            </div>
-                            <span class="text-[11px] text-slate-500 uppercase tracking-wider font-medium">
-                                {{ $pkg->pricing_type?->label() ?? 'Project' }}
-                            </span>
-                        </div>
-
-                        @if(!empty($pkg->features) && is_array($pkg->features))
-                            <div class="pt-4 border-t border-slate-800 space-y-2.5">
-                                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Cakupan Paket:</span>
-                                <ul class="space-y-2">
-                                    @foreach($pkg->features as $item)
-                                        <li class="flex items-start gap-2.5 text-xs text-slate-300">
-                                            <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                            </svg>
-                                            <span>{{ is_array($item) ? ($item['name'] ?? json_encode($item)) : $item }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-                    </div>
-
-                    <div class="pt-6 border-t border-slate-800">
-                        <a href="{{ route('contact') }}?service={{ $service->id }}&package={{ $pkg->id }}" class="w-full {{ $pkg->is_featured ? 'btn-primary' : 'btn-secondary' }} py-2.5 text-xs text-center block">
-                            Pilih Paket Ini
-                        </a>
-                    </div>
-                </div>
-            @empty
-                <div class="col-span-full py-12 text-center rounded-2xl bg-slate-900/30 border border-slate-800 text-slate-400 text-sm">
-                    Paket spesifik untuk layanan ini sedang disesuaikan. Hubungi tim kami untuk penawaran kustom.
-                </div>
-            @endforelse
-        </div>
-    </section>
-
-    <!-- Related Portfolios -->
-    @if($relatedPortfolios->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold text-white">Studi Kasus Terkait</h2>
-                    <p class="text-xs text-slate-400 mt-1">Implementasi nyata yang telah kami selesaikan untuk klien.</p>
-                </div>
-                <a href="{{ route('portfolio.index') }}" class="text-xs font-semibold text-blue-400 hover:text-blue-300">
-                    Semua Portofolio &rarr;
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                @foreach($relatedPortfolios as $item)
-                    <a href="{{ route('portfolio.show', $item->slug) }}" class="group block p-5 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
-                        <div class="aspect-video w-full rounded-xl bg-slate-800/80 mb-4 flex items-center justify-center text-slate-600 font-bold text-sm">
-                            {{ $item->client_label ?? 'AsterX Case Study' }}
-                        </div>
-                        <h4 class="font-bold text-white group-hover:text-blue-400 transition-colors text-base">{{ $item->title }}</h4>
-                        <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">{{ $item->summary }}</p>
-                    </a>
-                @endforeach
+            <div>
+                @if($service->description)
+                    <p>{{ $service->description }}</p>
+                @endif
+                @if(is_array($service->features) && $service->features)
+                    <ul>
+                        @foreach($service->features as $feat)
+                            <li>
+                                <strong>{{ is_array($feat) ? ($feat['title'] ?? $feat['name'] ?? '') : $feat }}</strong>
+                                @if(is_array($feat) && !empty($feat['description']))
+                                    <p>{{ $feat['description'] }}</p>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
             </div>
         </section>
     @endif
+    <section id="packages" class="tint">
+        <div class="bound">
+            <h2>Pilihan paket.</h2>
+            <p class="note">Harga mencakup jasa pembuatan. Biaya domain dan hosting dihitung terpisah.</p>
+            <div class="gridset">
+                @forelse($service->packages as $pkg)
+                    <article class="plan {{ $pkg->is_featured ? 'featured' : '' }}">
+                        @if($pkg->is_featured)
+                            <small>Rekomendasi AsterX</small>
+                        @endif
+                        <h3>{{ $pkg->name }}</h3>
+                        <p>{{ $pkg->description }}</p>
+                        @if(!is_numeric($pkg->price) || (float) $pkg->price <= 0)
+                            <div class="price">Minta penawaran</div>
+                            <p>Biaya disesuaikan dengan kebutuhan Anda.</p>
+                        @else
+                            <div class="price">Rp{{ number_format($pkg->price, 0, ',', '.') }}</div>
+                            <p>{{ $pkg->pricing_type?->label() ?? 'Per proyek' }}</p>
+                        @endif
+                        @if(is_array($pkg->features) && $pkg->features)
+                            <ul>
+                                @foreach($pkg->features as $feature)
+                                    <li>{{ is_array($feature) ? ($feature['name'] ?? $feature['title'] ?? $feature['description'] ?? 'Fitur tambahan') : $feature }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
+                        <div class="links">
+                            <a class="cta" href="{{ route('contact', ['service' => $service->id, 'package' => $pkg->id]) }}">Pilih paket</a>
+                        </div>
+                    </article>
+                @empty
+                    <p>Hubungi kami untuk mendapatkan penawaran sesuai kebutuhan proyek Anda.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
+    @if($relatedPortfolios->isNotEmpty())
+        <section class="bound">
+            <h2>Proyek terkait.</h2>
+            <div class="gridset">
+                @foreach($relatedPortfolios as $item)
+                    <a class="case" href="{{ route('portfolio.show', $item->slug) }}">
+                        @if($item->coverMedia)
+                            <img src="{{ $item->coverMedia->url }}" alt="" loading="lazy">
+                        @endif
+                        <small>{{ $item->client_label }}</small>
+                        <h3>{{ $item->title }}</h3>
+                        <p>{{ $item->summary }}</p>
+                    </a>
+                @endforeach
+            </div>
+            <div class="links"><a class="link go" href="{{ route('portfolio.index') }}">Semua portofolio</a></div>
+        </section>
+    @endif
+    <section class="end">
+        <h2>Butuh fitur lain?</h2>
+        <div class="links"><a class="cta" href="{{ route('contact', ['service' => $service->id]) }}">Diskusikan kebutuhan Anda</a></div>
+    </section>
 </div>
 @endsection
